@@ -72,6 +72,10 @@ public class ClientTests
     [InlineData(404, "", typeof(NotFoundException))]
     [InlineData(422, "", typeof(UnprocessableEntityException))]
     [InlineData(429, "OUT_OF_CREDITS", typeof(QuotaExceededException))]
+    [InlineData(429, "CREDITS_EXHAUSTED", typeof(QuotaExceededException))]
+    [InlineData(429, "KEY_BUDGET_EXHAUSTED", typeof(QuotaExceededException))]
+    [InlineData(429, "SPEND_CAP_REACHED", typeof(QuotaExceededException))]
+    [InlineData(429, "RATE_LIMIT", typeof(RateLimitException))]
     [InlineData(400, "CALCULATION_ERROR", typeof(CalculationException))]
     [InlineData(418, "", typeof(AstrowayException))]
     public async Task MapsErrors(int status, string code, Type expected)

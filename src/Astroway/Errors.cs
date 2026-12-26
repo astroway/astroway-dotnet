@@ -23,7 +23,7 @@ public class AstrowayException : Exception
 
     /// <summary>HTTP status.</summary>
     public int StatusCode { get; }
-    /// <summary>Machine code from the error body, such as INVALID_INPUT or OUT_OF_CREDITS.</summary>
+    /// <summary>Machine code from the error body, such as INVALID_INPUT or CREDITS_EXHAUSTED.</summary>
     public string? Code { get; }
     /// <summary>X-Request-Id; quote it to support.</summary>
     public string? RequestId { get; }
@@ -34,7 +34,7 @@ public class AstrowayException : Exception
     /// <summary>Raw response body.</summary>
     public string? Body { get; }
 
-    private static readonly HashSet<string> QuotaCodes = new() { "OUT_OF_CREDITS", "QUOTA_EXCEEDED", "CREDIT_LIMIT_REACHED" };
+    private static readonly HashSet<string> QuotaCodes = new() { "CREDITS_EXHAUSTED", "KEY_BUDGET_EXHAUSTED", "SPEND_CAP_REACHED", "OUT_OF_CREDITS", "QUOTA_EXCEEDED", "CREDIT_LIMIT_REACHED" };
     private static readonly HashSet<string> CalculationCodes = new() { "CALCULATION_ERROR", "EPHEMERIS_ERROR" };
 
     internal static AstrowayException From(HttpResponseMessage response, byte[] raw)
